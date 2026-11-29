@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# quizgate — runs a command only after a simple question is answered correctly in a GUI popup.
+#
+# Usage:
+#   quizgate [-n COUNT] [--] COMMAND [ARG...]
+#
+# Examples:
+#   quizgate git commit -m "My message"
+#   quizgate -n 5 git push
+#
+# Git mode (called by /usr/bin/git, which only does: exec quizgate --git "$@"):
+#   quizgate --git GIT-ARGUMENTS...
+#   Non-destructive git commands go straight through to the real git without a question,
+#   destructive ones require a correct answer first.
+#
+# Environment variables:
+#   QUIZGATE_COUNT    number of questions (default 1)
+#   QUIZGATE_TIMEOUT  seconds per question before it is cancelled (default 60)
+#
+# Question file /etc/quizgate/questions.txt, one question per line:  question|answer
+#   Empty lines and lines starting with # are skipped. The answer is compared ignoring case
+#   and surrounding whitespace. Several accepted answers are separated by ;
+#   Example:  What year did this employment begin?|2026
+
+set -u
+
+count="${QUIZGATE_COUNT:-1}"
+timeout="${QUIZGATE_TIMEOUT:-60}"
+# The question file has a fixed path, owned by root; a path from the environment would let anyone swap it
+qfile="/etc/quizgate/questions.txt"
+title="quizgate"
+git_mode=0
+
+# Path to the real git program (owned by root; where /bin is /usr/bin it is on PATH, see README)
+real_git="/bin/handleGitVersions"
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -n) [ $# -ge 2 ] || { echo "quizgate: -n needs a number" >&2; exit 2; }; count="$2"; shift 2 ;;
+    --git) git_mode=1; shift; break ;;
+    -h|--help) sed -n '3,21p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --) shift; break ;;
+    *) break ;;
+  esac
+done
+
+# The number of questions and the timeout must be positive integers; anything else falls back to the default
+case "$count"   in ''|*[!0-9]*|0) count=1 ;;    esac
+case "$timeout" in ''|*[!0-9]*|0) timeout=60 ;; esac
+
+# The parts are read from a fixed path only; a path from the environment would let anyone swap them
+lib_dir="/usr/local/lib/quizgate"
+load() {
+  [ -r "$lib_dir/$1" ] || { echo "quizgate: $lib_dir/$1 is missing — the command is not run" >&2; exit 1; }
+  source "$lib_dir/$1"
+}
+
+display_text=""
+if [ $git_mode -eq 1 ]; then
+  if [ ! -x "$real_git" ]; then
+    echo "quizgate: real git not found ($real_git)" >&2
+    exit 127
+  fi
+  load classify.sh
+  load log.sh
+  classify_git "$@"
+  log_call "$destructive" "git $*"
+  if [ $destructive -eq 0 ]; then
+    exec "$real_git" "$@"
+  fi
+  display_text="git $*"
+  set -- "$real_git" "$@"
+fi
+
+if [ $# -eq 0 ]; then
+  echo "quizgate: no command given (see quizgate --help)" >&2
+  exit 2
+fi
+
+if ! command -v zenity >/dev/null 2>&1; then
+  echo "quizgate: zenity is missing (sudo apt install zenity)" >&2
+  exit 2
+fi
+
+if [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ]; then
+  echo "quizgate: no graphical display available — the command is not run" >&2
+  exit 1
+fi
+
+cmd_text="${display_text:-$*}"
+
+load quiz.sh
+load_questions
+if [ $git_mode -eq 1 ]; then
+  load verify.sh
+  verify_install || { echo "quizgate: installation check failed (run: sudo install.sh verify) — the command is not run" >&2; exit 1; }
+fi
+ask_questions
+
+exec "$@"

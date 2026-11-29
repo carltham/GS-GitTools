@@ -1,0 +1,15 @@
+# quizgate — custom questions
+# Format: question|answer   (several accepted answers are separated by ;)
+# Upper case and whitespace around the answer do not matter.
+# Lines starting with # are skipped. About every other question is taken from here,
+# the rest are simple addition.
+What is the capital of Sweden?|Stockholm
+How many days are there in a week?|7;seven
+What color do you get if you mix blue and yellow?|green
+How many months are there in a year?|12;twelve
+How many legs does a spider have?|8;eight
+How many hours are there in a day?|24;twenty-four;twenty four
+How many sides does a triangle have?|3;three
+What is frozen water called?|ice
+What planet do we live on?|Earth;the Earth
+What is the first letter of the alphabet?|a

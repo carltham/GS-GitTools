@@ -1,0 +1,5 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# /bin/git — always passes everything on to quizgate.
+# quizgate decides whether the command goes straight through or requires a quiz.
+exec /usr/local/bin/quizgate --git "$@"
