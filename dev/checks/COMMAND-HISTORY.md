@@ -1,7 +1,80 @@
 # User message history
 
-Verbatim messages sent by the user in this chat, newest first. Each number is the order in which the message was sent, so 1 is the first message. The pasted usage notice is included as part of the message in which it appeared. At most 100 records are kept; when a new message would exceed that, the oldest records are dropped.
+Verbatim messages sent by the user in this chat, newest first. Each number is the order in which the message was sent, so 1 is the first message. Pasted text is shown in brackets. At most 100 records are kept; when a new message would exceed that, the oldest records are dropped.
 
-- **3.** `First set up checks like this:<br>/mnt/DATA/Projects/NUTControl/dev/checks/`
-- **2.** `Wait`
-- **1.** `we will create this project installing a git blocker installer script for these 3 linkedin posts`
+- **76.** `commit message`
+- **75.** `Linkedin message`
+- **74.** `Updated`
+- **73.** `Go on`
+- **72.** `Go on`
+- **71.** `Go on`
+- **70.** `The test commit one is it still there`
+- **69.** `Run the agent test`
+- **68.** `b`
+- **67.** `B, go`
+- **66.** `dev/checks/COMMAND-HISTORY.md does not looks correct`
+- **65.** `[pasted: output of the install test, steps 0–8]`
+- **64.** `Time for a test first`
+- **63.** `Update the Part 4 draft with the links`
+- **62.** `It is committed and published`
+- **61.** `commit message`
+- **60.** `Go`
+- **59.** `We keep it in the chat`
+- **58.** `It IS a git repository`
+- **57.** `Bring the LinkedIn posts in line with the code -  no we will create a new post with reference ) links to ) to the 3 previous ones and a github link to the repo`
+- **56.** `Go`
+- **55.** `The root vision file : well it is a bundle of useful git tools<br><br>Add the overview line and all TODO items`
+- **54.** `Go`
+- **53.** `Is it technical enough?`
+- **52.** `The target audience here is Devops`
+- **51.** `You have read the linkedin posts`
+- **50.** `Create dev/TODO.md`
+- **49.** `Create dev/README.md and dev/TODO-history.md`
+- **48.** `Add the SPDX line to each source file`
+- **47.** `Create the quizgate dev folders and LICENSE`
+- **46.** `Go with all your proposals`
+- **45.** `Yes, one by one`
+- **44.** `dev folder for architecture, planning and tests will be in each tool`
+- **43.** `Each tool will be independent on other tools`
+- **42.** `There will be more tools`
+- **41.** `Should we put a What-Is-This-Good-For.md in the root of this project or in the root of this particular feature or both?`
+- **40.** `Go`
+- **39.** `Go`
+- **38.** `Go`
+- **37.** `Can we have 10 questions`
+- **36.** `Go, with ppid and the global question file`
+- **35.** `3`
+- **34.** `log to var /log ?`
+- **33.** `What a support installs the quizgate and another user needs to commit`
+- **32.** `is it better to have the qfile globally reachable for quizgate?`
+- **31.** `qfile is the actual query file`
+- **30.** `Do so`
+- **29.** `Do so`
+- **28.** `Go`
+- **27.** `Wait, I asked for a split`
+- **26.** `Yes, add verify to both`
+- **25.** `Can a test be run to confirm all parts are available and not tampered with?`
+- **24.** `can GS-GitTools/quizgate/quizgate be split up?`
+- **23.** `/mnt/DATA/Projects/0.present-projects/Active/GS-GitTools/GS-GitTools`
+- **22.** `Create the folder GS-GitTools`
+- **21.** `Create the folder GS-GitTools/quizgate/ root folder`
+- **20.** `Create the folder GS-GitTools/quizgate/ folder`
+- **19.** `Go`
+- **18.** `Go`
+- **17.** `Go`
+- **16.** `Go`
+- **15.** `Go`
+- **14.** `Go`
+- **13.** `Go`
+- **12.** `Go`
+- **11.** `Take it one by one`
+- **10.** `Propose all changes`
+- **9.** `This project is in pure english`
+- **8.** `Look at quizgate`
+- **7.** `[pasted: the qfile line and the question file, in Swedish]`
+- **6.** `[pasted: "/usr/local/bin/quizgate", the script is too big for LinkedIn posts or comments, message me for a copy]`
+- **5.** `bin/git<br>[pasted: the /bin/git wrapper script, in Swedish]`
+- **4.** `[pasted: LinkedIn post Part 3/3, "Step-by-Step Guide: Deploying a Binary-Level Git Wrapper"]`
+- **3.** `[pasted: LinkedIn post Part 2/3, "The QuizGate Blueprint"]`
+- **2.** `[pasted: LinkedIn post Part 1/3, "Why AI Coding Agents Can Easily Bypass Your Git Hooks"]`
+- **1.** `we will create this project installing a git blocker installer script for these 3 linkedin posts -  wait`

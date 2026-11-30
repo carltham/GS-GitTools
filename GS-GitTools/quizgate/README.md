@@ -84,4 +84,4 @@ quizgate stops careless and hallucinated commands. It is not a barrier against a
 
 ## Licence
 
-GPL-3.0-or-later.
+GPL-3.0-or-later. See [LICENSE](LICENSE).
